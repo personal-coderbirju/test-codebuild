@@ -1,0 +1,31 @@
+name: Hello World CodeBuild Test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  # Allow manual trigger
+  workflow_dispatch:
+
+jobs:
+  hello-world:
+    runs-on: codebuild-test-githubApp-codebuild-${{ github.run_id }}-${{ github.run_attempt }}
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v2
+
+    - name: Hello World
+      run: |
+        echo "Hello World!"
+        echo "Running on: $RUNNER_NAME"
+        echo "Runner OS: $RUNNER_OS"
+        echo "GitHub Workspace: $GITHUB_WORKSPACE"
+        echo "GitHub Repository: $GITHUB_REPOSITORY"
+
+    - name: Environment Info
+      run: |
+        pwd
+        ls -la
+        echo "Current date: $(date)"
